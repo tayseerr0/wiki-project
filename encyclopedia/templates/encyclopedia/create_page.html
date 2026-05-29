@@ -1,0 +1,26 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Create New Page
+{% endblock %}
+
+{% block body %}
+    <h1>New Page Details</h1>
+    <p>You are about to create a new wiki page, make sure that all information added are accurate and up to date.</p>
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            {{ form.page_name.label_tag }}
+            {{ form.page_name }}
+        </div>
+
+        <div>
+            {{ form.page_markdown.label_tag }}
+            <br>
+            {{ form.page_markdown }}
+        </div>
+
+        <button type="submit">Save</button>
+    </form>
+{% endblock %}
